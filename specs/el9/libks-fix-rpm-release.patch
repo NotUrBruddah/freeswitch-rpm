@@ -1,0 +1,22 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 37559e0..4ad47f0 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -145,16 +145,7 @@ if("${CMAKE_OS_NAME}" STREQUAL "Centos" AND WITH_PACKAGING)
+ 	set(CPACK_RPM_RUNTIME_PACKAGE_REQUIRES "libuuid-devel")
+ 
+ 	# Set version release from environment variable
+-	if (NOT "$ENV{PACKAGE_RELEASE}" STREQUAL "")
+-		set(CPACK_RPM_PACKAGE_RELEASE "$ENV{PACKAGE_RELEASE}")
+-	else()
+-		if(DATE_CMD)
+-			execute_process(COMMAND ${DATE_CMD} +%Y%m%d OUTPUT_VARIABLE DATE_YMD)
+-			set(CPACK_RPM_PACKAGE_RELEASE ${DATE_YMD})
+-		else()
+-			set(CPACK_RPM_PACKAGE_RELEASE "1")
+-		endif()
+-	endif()
++	set(CPACK_RPM_PACKAGE_RELEASE "1")
+ 
+ 	# Set RPM version
+ 	set(CPACK_RPM_PACKAGE_VERSION ${PROJECT_VERSION})
